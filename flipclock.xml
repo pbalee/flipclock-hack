@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<screensaver name="flipclock" _label="Flip óra">
+
+  <command arg="-root"/>
+
+  <select id="background" _label="Háttér">
+    <option id="monthly" _label="Hónap szerint (automatikus)"/>
+    <option id="stars" _label="Csillagos ég" arg-set="-background stars"/>
+    <option id="snow" _label="Hóesés" arg-set="-background snow"/>
+    <option id="aurora" _label="Sarki fény" arg-set="-background aurora"/>
+    <option id="bubbles" _label="Buborékok" arg-set="-background bubbles"/>
+    <option id="petals" _label="Tavaszi virágszirmok" arg-set="-background petals"/>
+    <option id="rain" _label="Eső" arg-set="-background rain"/>
+    <option id="fireflies" _label="Nyári éj, szentjánosbogarak" arg-set="-background fireflies"/>
+    <option id="sunset" _label="Naplemente" arg-set="-background sunset"/>
+    <option id="meteors" _label="Hullócsillagok" arg-set="-background meteors"/>
+    <option id="leaves" _label="Őszi levelek" arg-set="-background leaves"/>
+    <option id="winterlights" _label="Téli fények" arg-set="-background winterlights"/>
+    <option id="gradient" _label="Színátmenet" arg-set="-background gradient"/>
+    <option id="solid" _label="Egyszínű" arg-set="-background solid"/>
+    <option id="photo" _label="Fénykép (PNG)" arg-set="-background photo"/>
+  </select>
+
+  <select id="cardcolor" _label="Kártya színe">
+    <option id="dark" _label="Sötétszürke (alap)"/>
+    <option id="black" _label="Fekete" arg-set="-card-color #000000"/>
+    <option id="graphite" _label="Grafit" arg-set="-card-color #37474F"/>
+    <option id="navy" _label="Sötétkék" arg-set="-card-color #1A237E"/>
+    <option id="wine" _label="Bordó" arg-set="-card-color #880E4F"/>
+    <option id="green" _label="Sötétzöld" arg-set="-card-color #1B5E20"/>
+    <option id="white" _label="Fehér" arg-set="-card-color #F2F2F7"/>
+  </select>
+
+  <select id="digitcolor" _label="Számok színe">
+    <option id="light" _label="Törtfehér (alap)"/>
+    <option id="white" _label="Fehér" arg-set="-digit-color #FFFFFF"/>
+    <option id="grey" _label="Világosszürke" arg-set="-digit-color #BDBDBD"/>
+    <option id="amber" _label="Borostyán" arg-set="-digit-color #FFD54F"/>
+    <option id="cyan" _label="Türkiz" arg-set="-digit-color #80DEEA"/>
+    <option id="black" _label="Fekete" arg-set="-digit-color #000000"/>
+  </select>
+
+  <boolean id="h12" _label="12 órás formátum" arg-set="-12"/>
+  <boolean id="seconds" _label="Másodpercek mutatása" arg-set="-seconds"/>
+  <boolean id="date" _label="Dátum mutatása" arg-unset="-no-date"/>
+  <boolean id="nameday" _label="Névnap mutatása" arg-unset="-no-nameday"/>
+  <boolean id="weather" _label="Időjárás mutatása" arg-unset="-no-weather"/>
+  <string id="city" _label="Település (időjáráshoz)" arg="-city %"/>
+  <string id="photo" _label="Fénykép elérési útja (PNG)" arg="-photo %"/>
+  <number id="photodim" type="slider" arg="-photo-dim %" _label="Fénykép sötétítése"
+          _low-label="Nincs" _high-label="Erős" low="0.0" high="0.8" default="0.35"/>
+  <string id="font" _label="Betűtípus (pl. DejaVu Sans)" arg="-font %"/>
+  <boolean id="fireworks" _label="Szilveszteri tűzijáték éjfélkor" arg-unset="-no-fireworks"/>
+  <boolean id="burnin" _label="Beégés elleni elmozdítás" arg-unset="-no-burn-in"/>
+
+  <_description>
+Lapozós (flip) óra magyar dátummal, névnappal és az Open-Meteo
+időjárásával. Háttérnek választható egyszínű, színátmenetes, fénykép
+vagy animált jelenet; a „Hónap szerint” mód magától vált évszakos
+jelenetet. Szilveszterkor éjfélkor tűzijáték.
+
+https://github.com/pbalee/flipclock-hack
+  </_description>
+</screensaver>

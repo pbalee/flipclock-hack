@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Flip óra
+Comment=Lapozós óra időjárással és névnappal
+Exec=flipclock
+Icon=preferences-system-time
+Categories=Utility;Clock;
+Actions=fullscreen;
+
+[Desktop Action fullscreen]
+Name=Teljes képernyőn
+Exec=flipclock -fullscreen

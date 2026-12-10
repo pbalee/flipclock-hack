@@ -1,0 +1,8 @@
+# fordítás
+flipclock
+code/*.o
+# makepkg kimenete
+src/
+pkg/
+*.pkg.tar.*
+*.log
