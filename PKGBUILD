@@ -5,7 +5,7 @@
 #   cd flipclock-hack
 #   makepkg -si
 pkgname=flipclock-hack
-pkgver=0.1.0
+pkgver=0.2.0
 pkgrel=1
 pkgdesc="Flip clock screensaver hack for xscreensaver/wxscreensaver (Hungarian date, name days, weather)"
 arch=('x86_64' 'aarch64' 'i686' 'armv7h')
@@ -15,6 +15,7 @@ depends=('cairo' 'libx11' 'fontconfig' 'curl')
 makedepends=('pkgconf')
 optdepends=('wxscreensaver: képernyőkímélő Waylanden (GNOME, KDE, sway...)'
             'xscreensaver: képernyőkímélő X11 alatt'
+            'ffmpeg: videós háttér és nem PNG fényképek (JPG, WEBP...)'
             'ttf-dejavu: jól olvasható alapbetűtípus')
 source=()
 sha256sums=()

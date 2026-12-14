@@ -9,7 +9,7 @@ CFLAGS  ?= -O2 -Wall -Wextra
 CFLAGS  += -std=gnu11 $(shell pkg-config --cflags cairo cairo-xlib x11)
 LDLIBS  += $(shell pkg-config --libs cairo cairo-xlib x11) -lm -lpthread
 
-SRC = code/main.c code/render.c code/backgrounds.c code/fireworks.c code/weather.c code/util.c
+SRC = code/main.c code/render.c code/backgrounds.c code/fireworks.c code/weather.c code/util.c code/video.c
 OBJ = $(SRC:.c=.o)
 
 all: flipclock

@@ -18,7 +18,8 @@
     <option id="winterlights" _label="Téli fények" arg-set="-background winterlights"/>
     <option id="gradient" _label="Színátmenet" arg-set="-background gradient"/>
     <option id="solid" _label="Egyszínű" arg-set="-background solid"/>
-    <option id="photo" _label="Fénykép (PNG)" arg-set="-background photo"/>
+    <option id="photo" _label="Fénykép" arg-set="-background photo"/>
+    <option id="video" _label="Videó (ismétlődő MP4)" arg-set="-background video"/>
   </select>
 
   <select id="cardcolor" _label="Kártya színe">
@@ -40,14 +41,20 @@
     <option id="black" _label="Fekete" arg-set="-digit-color #000000"/>
   </select>
 
+  <string id="cardhex" _label="Egyéni kártyaszín (#RRGGBB, felülírja a fentit)" arg="-card-color %"/>
+  <string id="digithex" _label="Egyéni számszín (#RRGGBB, felülírja a fentit)" arg="-digit-color %"/>
+  <string id="bg1hex" _label="Háttérszín / színátmenet felső színe (#RRGGBB)" arg="-bg-color %"/>
+  <string id="bg2hex" _label="Színátmenet alsó színe (#RRGGBB)" arg="-bg-color2 %"/>
+
   <boolean id="h12" _label="12 órás formátum" arg-set="-12"/>
   <boolean id="seconds" _label="Másodpercek mutatása" arg-set="-seconds"/>
   <boolean id="date" _label="Dátum mutatása" arg-unset="-no-date"/>
   <boolean id="nameday" _label="Névnap mutatása" arg-unset="-no-nameday"/>
   <boolean id="weather" _label="Időjárás mutatása" arg-unset="-no-weather"/>
   <string id="city" _label="Település (időjáráshoz)" arg="-city %"/>
-  <string id="photo" _label="Fénykép elérési útja (PNG)" arg="-photo %"/>
-  <number id="photodim" type="slider" arg="-photo-dim %" _label="Fénykép sötétítése"
+  <string id="photo" _label="Fénykép elérési útja (PNG, JPG…)" arg="-photo %"/>
+  <string id="video" _label="Videó elérési útja (MP4…)" arg="-video %"/>
+  <number id="photodim" type="slider" arg="-photo-dim %" _label="Fénykép / videó sötétítése"
           _low-label="Nincs" _high-label="Erős" low="0.0" high="0.8" default="0.35"/>
   <string id="font" _label="Betűtípus (pl. DejaVu Sans)" arg="-font %"/>
   <boolean id="fireworks" _label="Szilveszteri tűzijáték éjfélkor" arg-unset="-no-fireworks"/>
@@ -55,8 +62,8 @@
 
   <_description>
 Lapozós (flip) óra magyar dátummal, névnappal és az Open-Meteo
-időjárásával. Háttérnek választható egyszínű, színátmenetes, fénykép
-vagy animált jelenet; a „Hónap szerint” mód magától vált évszakos
+időjárásával. Háttérnek választható egyszínű, színátmenetes, fénykép,
+ismétlődő videó vagy animált jelenet; a „Hónap szerint” mód magától vált évszakos
 jelenetet. Szilveszterkor éjfélkor tűzijáték.
 
 https://github.com/pbalee/flipclock-hack

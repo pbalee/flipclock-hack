@@ -12,6 +12,7 @@ Háromféleképpen használható:
 
 ## Funkciók
 
+- **Színek:** a kártya, a számok és a háttér színe bármilyen `#RRGGBB` kóddal megadható.
 - **Lapozós számkártyák** átforduló animációval. Fekvő képernyőn a számok egymás mellett, álló képernyőn egymás alatt vannak.
 - **12/24 órás** mód, **másodpercek** (kisebb kártyán), **dátum** magyarul.
 - **Információs sáv** a kártyák alatt:
@@ -20,7 +21,8 @@ Háromféleképpen használható:
   - a dátum és a **névnap**.
   - A szövegek mindig beférnek a helyükre.
 - **Hátterek:**
-  - egyszínű, színátmenetes, **fénykép** (PNG);
+  - egyszínű, színátmenetes, **fénykép** (PNG; JPG, WEBP stb. ffmpeg-gel);
+  - **videó**: rövid, ismétlődő MP4 (vagy bármi, amit az ffmpeg ismer), hang nélkül, a képernyőhöz vágva, állítható sötétítéssel;
   - animált: csillagos ég, hóesés, sarki fény, buborékok, tavaszi virágszirmok, eső, szentjánosbogarak, naplemente, hullócsillagok, őszi levelek, téli fények;
   - **Hónap szerint** (ez az alapértelmezett): magától a hónaphoz illő jelenetet választja.
 - **Szilveszteri tűzijáték** január 1-jén éjfélkor, egy percig, „Boldog új évet!” felirattal.
@@ -45,6 +47,7 @@ A csomag tartalma:
 | `/usr/share/applications/flipclock.desktop` | menübejegyzés („Flip óra”) |
 
 Függőségek: `cairo`, `libx11`, `fontconfig`, `curl`. Ezek egy asztali Archon általában már fent vannak.
+A videós háttérhez és a nem PNG fényképekhez az **`ffmpeg`** is kell (`sudo pacman -S ffmpeg`).
 
 ### Más disztribúción
 
@@ -66,7 +69,7 @@ sudo make install HACKDIR=/usr/libexec/xscreensaver
 
 1. Telepítés után indítsd el a wxscreensaver beállításait (menü: *wxscreensaver*, vagy `wxscreensaver --settings`).
 2. A listában megjelenik a **Flip óra**. Válaszd ki.
-3. Állítsd be, amit szeretnél: háttér, színek, település az időjáráshoz, névnap stb.
+3. Állítsd be, amit szeretnél: háttér (akár videó), színek (a listából, vagy egyéni `#RRGGBB` kóddal), település az időjáráshoz, névnap stb.
 4. Az előnézet gombbal kipróbálhatod.
 
 A wxscreensaver a telepített XML leíróból automatikusan felismeri a hacket, nincs más teendő.
@@ -115,11 +118,12 @@ Billentyűk az önálló ablakban:
 | `-no-bold` | nem félkövér számok |
 | `-card-color #RRGGBB` | kártya színe |
 | `-digit-color #RRGGBB` | számok színe |
-| `-background TÍPUS` | `monthly` (alap), `solid`, `gradient`, `photo`, `stars`, `snow`, `aurora`, `bubbles`, `petals`, `rain`, `fireflies`, `sunset`, `meteors`, `leaves`, `winterlights` |
+| `-background TÍPUS` | `monthly` (alap), `solid`, `gradient`, `photo`, `video`, `stars`, `snow`, `aurora`, `bubbles`, `petals`, `rain`, `fireflies`, `sunset`, `meteors`, `leaves`, `winterlights` |
 | `-bg-color #RRGGBB` | egyszínű háttér, illetve a színátmenet felső színe |
 | `-bg-color2 #RRGGBB` | a színátmenet alsó színe |
-| `-photo FÁJL.png` | fénykép háttér (PNG) |
-| `-photo-dim 0..0.8` | a fénykép sötétítése (alap: 0.35) |
+| `-photo FÁJL` | fénykép háttér (PNG; más formátum ffmpeg-gel) |
+| `-video FÁJL` | ismétlődő videó háttér (ffmpeg kell) |
+| `-photo-dim 0..0.8` | a fénykép vagy videó sötétítése (alap: 0.35) |
 | `-city NÉV` | település az időjáráshoz |
 | `-no-weather` | időjárás kikapcsolása |
 | `-no-nameday` | névnap kikapcsolása |
@@ -128,12 +132,15 @@ Billentyűk az önálló ablakban:
 | `-no-burn-in` | beégés elleni elmozdítás kikapcsolása |
 | `-fps N` | képkocka/másodperc (alap: 30) |
 
-Fénykép háttérhez JPG-ből így készíthetsz PNG-t: `magick foto.jpg foto.png`.
+Példa videós háttérre: `flipclock -fullscreen -video ~/Videók/tabortuz.mp4 -photo-dim 0.3`
+
+A videót az `ffmpeg` játssza le a háttérben, legfeljebb kb. Full HD felbontásban, a beállított képkockaszámmal (`-fps`). Nagyobb kijelzőn a program nagyítja fel.
 
 ## Hibaelhárítás
 
 - **Nincs időjárás:** ellenőrizd, hogy meg van-e adva a település, és hogy van-e internet. Próbáld ki: `flipclock -city "Budapest"`. Az első adat pár másodperc múlva jelenik meg.
 - **A hack hibakimenete wxscreensaver alatt:** `~/.cache/wxscreensaver/flipclock.log`.
+- **Nem jelenik meg a videó vagy a JPG kép:** ellenőrizd, hogy telepítve van-e az `ffmpeg`, és hogy a fájl elérési útja helyes-e (teljes útvonallal add meg).
 - **Csúnya betűk:** telepíts egy jó betűtípust (pl. `ttf-dejavu` vagy `inter-font`), és add meg a `-font` kapcsolóval.
 
 ## Fejlesztés
@@ -145,6 +152,7 @@ code/
 ├── backgrounds.c   – hátterek és évszakos jelenetek
 ├── fireworks.c     – tűzijáték
 ├── weather.c       – Open-Meteo (curl), gyorsítótár, időjárás-ikonok
+├── video.c         – videós háttér és képbetöltés ffmpeg-gel
 ├── util.c          – segédfüggvények
 ├── flipclock.h
 └── namedays.h      – magyar névnaptár
@@ -155,5 +163,10 @@ Egy képkocka PNG-be menthető X nélkül is, ami fejlesztéskor hasznos:
 ```bash
 make && ./flipclock -snapshot proba.png -size 1920x1080 -background sunset
 ```
+
+## Változások
+
+- **0.2.0:** Videós háttér (ismétlődő MP4, ffmpeg), JPG/WEBP fényképek, egyéni `#RRGGBB` színek a beállításokban.
+- **0.1.0:** Első változat.
 
 MIT licenc.

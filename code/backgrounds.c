@@ -66,12 +66,10 @@ static void draw_photo(cairo_t *cr, int w, int h)
         photo = NULL;
         snprintf(photo_loaded, sizeof photo_loaded, "%s", opt.photo);
         if (opt.photo[0]) {
-            photo = cairo_image_surface_create_from_png(opt.photo);
-            if (cairo_surface_status(photo) != CAIRO_STATUS_SUCCESS) {
-                fprintf(stderr, "flipclock: a kép nem tölthető be (csak PNG): %s\n", opt.photo);
-                cairo_surface_destroy(photo);
-                photo = NULL;
-            }
+            photo = load_image_any(opt.photo);
+            if (!photo)
+                fprintf(stderr, "flipclock: a kép nem tölthető be (PNG, vagy ffmpeg kell más formátumhoz): %s\n",
+                        opt.photo);
         }
     }
     if (photo) {
@@ -92,6 +90,7 @@ static void draw_photo(cairo_t *cr, int w, int h)
 
 void bg_free(void)
 {
+    video_stop();
     if (photo) cairo_surface_destroy(photo);
     photo = NULL;
 }
@@ -371,6 +370,7 @@ void bg_draw(cairo_t *cr, int w, int h, double t, const struct tm *now)
         break;
     }
     case BG_PHOTO: draw_photo(cr, w, h); break;
+    case BG_VIDEO: video_draw(cr, w, h); break;
     case BG_STARS: stars(cr, w, h, t, night, 3); break;
     case BG_SNOW: scene_snow(cr, w, h, t, false); break;
     case BG_AURORA: aurora(cr, w, h, t); break;

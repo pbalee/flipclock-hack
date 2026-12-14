@@ -68,7 +68,7 @@ static const struct {
     const char *name;
     bg_kind kind;
 } BG_NAMES[] = {
-    { "solid", BG_SOLID },         { "gradient", BG_GRADIENT },  { "photo", BG_PHOTO },
+    { "solid", BG_SOLID },         { "gradient", BG_GRADIENT },  { "photo", BG_PHOTO },         { "video", BG_VIDEO },
     { "stars", BG_STARS },         { "snow", BG_SNOW },          { "aurora", BG_AURORA },
     { "bubbles", BG_BUBBLES },     { "petals", BG_PETALS },      { "rain", BG_RAIN },
     { "fireflies", BG_FIREFLIES }, { "sunset", BG_SUNSET },      { "meteors", BG_METEORS },
@@ -91,12 +91,13 @@ static void usage(void)
         "  -no-bold           nem félkövér számok\n"
         "  -card-color #RRGGBB / -digit-color #RRGGBB\n"
         "Háttér:\n"
-        "  -background TÍPUS  monthly (alap), solid, gradient, photo, stars, snow, aurora,\n"
+        "  -background TÍPUS  monthly (alap), solid, gradient, photo, video, stars, snow, aurora,\n"
         "                     bubbles, petals, rain, fireflies, sunset, meteors, leaves, winterlights\n"
         "  -bg-color #RRGGBB  egyszínű háttér / színátmenet felső színe\n"
         "  -bg-color2 #RRGGBB színátmenet alsó színe\n"
-        "  -photo FÁJL.png    fénykép (PNG)\n"
-        "  -photo-dim 0..0.8  fénykép sötétítése (alap: 0.35)\n"
+        "  -photo FÁJL        fénykép (PNG; JPG, WEBP stb. ffmpeg-gel)\n"
+        "  -video FÁJL        ismétlődő videó háttér (MP4 stb., ffmpeg kell)\n"
+        "  -photo-dim 0..0.8  fénykép/videó sötétítése (alap: 0.35)\n"
         "Extrák:\n"
         "  -city NÉV          település az időjáráshoz (Open-Meteo, internet kell)\n"
         "  -no-weather        időjárás kikapcsolása\n"
@@ -110,6 +111,14 @@ static void usage(void)
 /* Fejlesztéshez: egy képkocka PNG-be mentése X nélkül (-snapshot f.png -size 1920x1080). */
 static char snapshot[1024];
 static int snap_w = 1920, snap_h = 1080;
+
+/* "~/..." kibontása (a képernyőkímélők nem shellen át indítják a hacket). */
+static void set_path(char *dst, size_t n, const char *v)
+{
+    const char *home = getenv("HOME");
+    if (v[0] == '~' && v[1] == '/' && home) snprintf(dst, n, "%s%s", home, v + 1);
+    else snprintf(dst, n, "%s", v);
+}
 
 static void parse_args(int argc, char **argv, Window *wid, bool *root)
 {
@@ -133,8 +142,9 @@ static void parse_args(int argc, char **argv, Window *wid, bool *root)
         else if (IS("-digit-color")) opt.digit = parse_color(TAKE(), opt.digit);
         else if (IS("-bg-color")) opt.bg1 = parse_color(TAKE(), opt.bg1);
         else if (IS("-bg-color2")) opt.bg2 = parse_color(TAKE(), opt.bg2);
-        else if (IS("-photo")) snprintf(opt.photo, sizeof opt.photo, "%s", TAKE());
-        else if (IS("-photo-dim")) opt.photo_dim = atof(TAKE());
+        else if (IS("-photo")) set_path(opt.photo, sizeof opt.photo, TAKE());
+        else if (IS("-photo-dim") || IS("-dim")) opt.photo_dim = atof(TAKE());
+        else if (IS("-video")) set_path(opt.video, sizeof opt.video, TAKE());
         else if (IS("-city")) snprintf(opt.city, sizeof opt.city, "%s", TAKE());
         else if (IS("-no-weather")) opt.weather = false;
         else if (IS("-no-nameday")) opt.nameday = false;
@@ -159,6 +169,8 @@ static void parse_args(int argc, char **argv, Window *wid, bool *root)
     }
     /* Fénykép megadva, de háttér nem → fénykép háttér */
     if (opt.photo[0] && opt.bg == BG_MONTHLY) opt.bg = BG_PHOTO;
+    /* Videó megadva, de háttér nem → videó háttér */
+    if (opt.video[0] && opt.bg == BG_MONTHLY) opt.bg = BG_VIDEO;
 }
 
 static void set_fullscreen(Display *dpy, Window win, bool on)

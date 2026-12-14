@@ -16,6 +16,7 @@ typedef enum {
     BG_SOLID,
     BG_GRADIENT,
     BG_PHOTO,
+    BG_VIDEO,
     BG_STARS,
     BG_SNOW,
     BG_AURORA,
@@ -48,6 +49,7 @@ typedef struct {
     rgb bg2;
     bg_kind bg;
     char photo[1024];
+    char video[1024];
     double photo_dim;
     char city[256];
     double fps;
@@ -67,6 +69,11 @@ double hash01(unsigned int seed, unsigned int i);
 /* Hátterek (backgrounds.c) */
 void bg_draw(cairo_t *cr, int w, int h, double t, const struct tm *now);
 void bg_free(void);
+
+/* Videó és képbetöltés ffmpeg-gel (video.c) */
+void video_draw(cairo_t *cr, int w, int h);
+void video_stop(void);
+cairo_surface_t *load_image_any(const char *path);
 
 /* Tűzijáték (fireworks.c) */
 void fw_start(double duration);
