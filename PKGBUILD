@@ -5,7 +5,7 @@
 #   cd flipclock-hack
 #   makepkg -si
 pkgname=flipclock-hack
-pkgver=0.2.1
+pkgver=0.2.2
 pkgrel=1
 pkgdesc="Flip clock screensaver hack for xscreensaver/wxscreensaver (Hungarian date, name days, weather)"
 arch=('x86_64' 'aarch64' 'i686' 'armv7h')

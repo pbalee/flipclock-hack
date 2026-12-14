@@ -67,7 +67,7 @@ static void select_font(cairo_t *cr, bool bold)
 /* Fél kártya kirajzolása; scale_y < 1 a lapozó fülnél (a csuklópont körül). */
 static void card_half(cairo_t *cr, double x, double y, double w, double h,
                       bool top, const char *text, double font_size,
-                      double scale_y, double shade)
+                      double scale_y, double shade, double visible)
 {
     double hinge = fmax(1.0, h * 0.012);
     double half = (h - hinge) / 2;
@@ -75,13 +75,19 @@ static void card_half(cairo_t *cr, double x, double y, double w, double h,
     double hy = top ? y : y + h - half;
     double pivot = top ? y + half : hy;
 
-    if (scale_y < 0.002) return;
+    if (scale_y < 0.002 || visible < 0.001) return;
 
     cairo_save(cr);
     cairo_translate(cr, 0, pivot);
     cairo_scale(cr, 1, scale_y);
     cairo_translate(cr, 0, -pivot);
 
+    /* Csak a csuklóponttól távolabbi, `visible` arányú sáv látszik (a fül alatti rész nem). */
+    if (visible < 1) {
+        if (top) cairo_rectangle(cr, x, hy, w, half * visible);
+        else cairo_rectangle(cr, x, hy + half * (1 - visible), w, half * visible);
+        cairo_clip(cr);
+    }
     if (top)
         rounded_rect(cr, x, hy, w, half, r, r, 0, 0);
     else
@@ -146,12 +152,15 @@ static void flip_card(cairo_t *cr, flip_state *f, double x, double y, double w, 
         p = ease(fmax(0, p));
     }
 
-    card_half(cr, x, y, w, h, true, f->shown, fs, 1, 0);
-    card_half(cr, x, y, w, h, false, p < 1 ? f->prev : f->shown, fs, 1, 0);
+    /* Az álló felek fül alatti részét nem rajzoljuk ki (áttetsző kártyáknál ne látsszon át). */
+    double top_vis = p < 0.5 ? 1 - cos(p * M_PI) : 1;
+    double bot_vis = (p >= 0.5 && p < 1) ? 1 - cos((1 - p) * M_PI) : 1;
+    card_half(cr, x, y, w, h, true, f->shown, fs, 1, 0, top_vis);
+    card_half(cr, x, y, w, h, false, p < 1 ? f->prev : f->shown, fs, 1, 0, bot_vis);
     if (p < 0.5)
-        card_half(cr, x, y, w, h, true, f->prev, fs, cos(p * M_PI), p);
+        card_half(cr, x, y, w, h, true, f->prev, fs, cos(p * M_PI), p, 1);
     else if (p < 1)
-        card_half(cr, x, y, w, h, false, f->shown, fs, cos((1 - p) * M_PI), 1 - p);
+        card_half(cr, x, y, w, h, false, f->shown, fs, cos((1 - p) * M_PI), 1 - p, 1);
 }
 
 /* ------------------------------------------------------------------ Szöveg */
