@@ -90,12 +90,13 @@ static void card_half(cairo_t *cr, double x, double y, double w, double h,
 
     cairo_pattern_t *g = cairo_pattern_create_linear(0, hy, 0, hy + half);
     rgb c = opt.card;
+    double a = opt.card_alpha;
     if (top) {
-        cairo_pattern_add_color_stop_rgb(g, 0, c.r + (1 - c.r) * 0.07, c.g + (1 - c.g) * 0.07, c.b + (1 - c.b) * 0.07);
-        cairo_pattern_add_color_stop_rgb(g, 1, c.r, c.g, c.b);
+        cairo_pattern_add_color_stop_rgba(g, 0, c.r + (1 - c.r) * 0.07, c.g + (1 - c.g) * 0.07, c.b + (1 - c.b) * 0.07, a);
+        cairo_pattern_add_color_stop_rgba(g, 1, c.r, c.g, c.b, a);
     } else {
-        cairo_pattern_add_color_stop_rgb(g, 0, c.r, c.g, c.b);
-        cairo_pattern_add_color_stop_rgb(g, 1, c.r * 0.88, c.g * 0.88, c.b * 0.88);
+        cairo_pattern_add_color_stop_rgba(g, 0, c.r, c.g, c.b, a);
+        cairo_pattern_add_color_stop_rgba(g, 1, c.r * 0.88, c.g * 0.88, c.b * 0.88, a);
     }
     cairo_set_source(cr, g);
     cairo_fill(cr);
@@ -199,7 +200,7 @@ static void date_long(char *buf, size_t n, const struct tm *now)
 static void info_panel(cairo_t *cr, double x, double y, double w, double h,
                        const struct tm *now, const weather_t *wt, const char *nameday)
 {
-    const rgb white = { 1, 1, 1 };
+    const rgb white = opt.text;
     char bottom[256] = "";
     if (opt.show_date) {
         snprintf(bottom, sizeof bottom, "%s, %s %d.%s", HU_DAYS_CAP[now->tm_wday],
@@ -339,7 +340,7 @@ void render_frame(cairo_t *cr, int w, int h, double t, double dt, const struct t
         } else if (opt.show_date) {
             char buf[128];
             date_long(buf, sizeof buf, now);
-            draw_text_box(cr, buf, x0, py, roww, panelh, false, 1, opt.digit);
+            draw_text_box(cr, buf, x0, py, roww, panelh, false, 1, opt.text);
         }
     } else {
         double ratio = 0.72;
@@ -371,7 +372,7 @@ void render_frame(cairo_t *cr, int w, int h, double t, double dt, const struct t
         } else if (opt.show_date) {
             char buf[128];
             date_long(buf, sizeof buf, now);
-            draw_text_box(cr, buf, margin, y, aw, panelh, false, 1, opt.digit);
+            draw_text_box(cr, buf, margin, y, aw, panelh, false, 1, opt.text);
         }
     }
     cairo_restore(cr);

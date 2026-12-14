@@ -45,6 +45,8 @@ typedef struct {
     char font[128];
     rgb card;
     rgb digit;
+    rgb text;
+    double card_alpha;
     rgb bg1;
     rgb bg2;
     bg_kind bg;

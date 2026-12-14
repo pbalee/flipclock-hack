@@ -36,6 +36,8 @@ options opt = {
     .font = "Sans",
     .card = { 0.11, 0.11, 0.118 },
     .digit = { 0.95, 0.95, 0.97 },
+    .text = { 1, 1, 1 },
+    .card_alpha = 1,
     .bg1 = { 0.059, 0.125, 0.153 },
     .bg2 = { 0.173, 0.325, 0.392 },
     .bg = BG_MONTHLY,
@@ -90,6 +92,8 @@ static void usage(void)
         "  -font NÉV          betűtípus (fontconfig név, alap: Sans)\n"
         "  -no-bold           nem félkövér számok\n"
         "  -card-color #RRGGBB / -digit-color #RRGGBB\n"
+        "  -card-alpha 0.1..1 kártyák fedettsége (alap: 1 = nem áttetsző)\n"
+        "  -text-color #RRGGBB feliratok színe (dátum, névnap, időjárás)\n"
         "Háttér:\n"
         "  -background TÍPUS  monthly (alap), solid, gradient, photo, video, stars, snow, aurora,\n"
         "                     bubbles, petals, rain, fireflies, sunset, meteors, leaves, winterlights\n"
@@ -140,6 +144,8 @@ static void parse_args(int argc, char **argv, Window *wid, bool *root)
         else if (IS("-no-bold")) opt.bold = false;
         else if (IS("-card-color")) opt.card = parse_color(TAKE(), opt.card);
         else if (IS("-digit-color")) opt.digit = parse_color(TAKE(), opt.digit);
+        else if (IS("-text-color")) opt.text = parse_color(TAKE(), opt.text);
+        else if (IS("-card-alpha")) opt.card_alpha = fmax(0.1, fmin(1, atof(TAKE())));
         else if (IS("-bg-color")) opt.bg1 = parse_color(TAKE(), opt.bg1);
         else if (IS("-bg-color2")) opt.bg2 = parse_color(TAKE(), opt.bg2);
         else if (IS("-photo")) set_path(opt.photo, sizeof opt.photo, TAKE());

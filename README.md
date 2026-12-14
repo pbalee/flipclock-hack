@@ -12,7 +12,7 @@ Háromféleképpen használható:
 
 ## Funkciók
 
-- **Színek:** a kártya, a számok és a háttér színe bármilyen `#RRGGBB` kóddal megadható.
+- **Színek:** a kártya, a számok, a feliratok és a háttér színe bármilyen `#RRGGBB` kóddal megadható, a kártyák **fedettsége** (áttetszősége) pedig csúszkával állítható.
 - **Lapozós számkártyák** átforduló animációval. Fekvő képernyőn a számok egymás mellett, álló képernyőn egymás alatt vannak.
 - **12/24 órás** mód, **másodpercek** (kisebb kártyán), **dátum** magyarul.
 - **Információs sáv** a kártyák alatt:
@@ -118,6 +118,8 @@ Billentyűk az önálló ablakban:
 | `-no-bold` | nem félkövér számok |
 | `-card-color #RRGGBB` | kártya színe |
 | `-digit-color #RRGGBB` | számok színe |
+| `-card-alpha 0.1..1` | kártyák fedettsége (alap: 1 = nem áttetsző) |
+| `-text-color #RRGGBB` | feliratok színe: dátum, névnap, település, időjárás (alap: fehér) |
 | `-background TÍPUS` | `monthly` (alap), `solid`, `gradient`, `photo`, `video`, `stars`, `snow`, `aurora`, `bubbles`, `petals`, `rain`, `fireflies`, `sunset`, `meteors`, `leaves`, `winterlights` |
 | `-bg-color #RRGGBB` | egyszínű háttér, illetve a színátmenet felső színe |
 | `-bg-color2 #RRGGBB` | a színátmenet alsó színe |
@@ -166,6 +168,7 @@ make && ./flipclock -snapshot proba.png -size 1920x1080 -background sunset
 
 ## Változások
 
+- **0.2.1:** Áttetsző kártyák (`-card-alpha`) és külön feliratszín (`-text-color`).
 - **0.2.0:** Videós háttér (ismétlődő MP4, ffmpeg), JPG/WEBP fényképek, egyéni `#RRGGBB` színek a beállításokban.
 - **0.1.0:** Első változat.
 

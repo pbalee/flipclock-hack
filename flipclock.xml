@@ -43,6 +43,19 @@
 
   <string id="cardhex" _label="Egyéni kártyaszín (#RRGGBB, felülírja a fentit)" arg="-card-color %"/>
   <string id="digithex" _label="Egyéni számszín (#RRGGBB, felülírja a fentit)" arg="-digit-color %"/>
+  <number id="cardalpha" type="slider" arg="-card-alpha %" _label="Kártyák fedettsége"
+          _low-label="Áttetsző" _high-label="Teljes" low="0.1" high="1.0" default="1.0"/>
+
+  <select id="textcolor" _label="Feliratok színe (dátum, névnap, időjárás)">
+    <option id="white" _label="Fehér (alap)"/>
+    <option id="light" _label="Törtfehér" arg-set="-text-color #F2F2F7"/>
+    <option id="grey" _label="Világosszürke" arg-set="-text-color #BDBDBD"/>
+    <option id="amber" _label="Borostyán" arg-set="-text-color #FFD54F"/>
+    <option id="cyan" _label="Türkiz" arg-set="-text-color #80DEEA"/>
+    <option id="black" _label="Fekete" arg-set="-text-color #000000"/>
+  </select>
+  <string id="texthex" _label="Egyéni feliratszín (#RRGGBB, felülírja a fentit)" arg="-text-color %"/>
+
   <string id="bg1hex" _label="Háttérszín / színátmenet felső színe (#RRGGBB)" arg="-bg-color %"/>
   <string id="bg2hex" _label="Színátmenet alsó színe (#RRGGBB)" arg="-bg-color2 %"/>
 
